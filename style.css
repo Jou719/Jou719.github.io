@@ -1,0 +1,118 @@
+:root {
+  --ink: #192b3c;
+  --muted: #536679;
+  --blue: #09689f;
+  --line: #dbe4eb;
+  scroll-padding-top: 86px;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  color: #263746;
+  background: white;
+  font: 16px/1.62 "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: min(932px, 88%); margin-inline: auto }
+a, summary { color: var(--blue); text-decoration: none; cursor: pointer; text-underline-offset: 4px }
+a:hover, summary:hover { text-decoration: underline }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px }
+header { position: sticky; top: 0; z-index: 2; background: #fffffffa; border-bottom: 1px solid var(--line) }
+.bar, .brand, nav, .contact, .contact a, footer, .links, .heading { display: flex; align-items: center }
+.bar, footer, .heading { justify-content: space-between }
+.bar { min-height: 68px }
+.brand { gap: 9px; color: var(--ink); font-size: 20px; letter-spacing: -.5px; font-weight: 650 }
+.brand:hover, nav a:hover { text-decoration: none }
+nav { gap: 31px; align-self: stretch; font-size: 15px }
+nav a { color: #405162; display: grid; align-items: center; position: relative }
+nav a:hover, nav [aria-current] { color: var(--blue) }
+nav [aria-current]::after { content: ""; height: 2px; background: currentColor; position: absolute; inset: auto 0 -1px }
+#about {
+  margin-top: 46px;
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  grid-template-areas: "name photo" "bio photo";
+  column-gap: 48px;
+}
+h1, h2, h3, strong { color: var(--ink) }
+h1, h2, h3, p, ul { margin: 0 }
+h1 { grid-area: name; font-size: 43px; letter-spacing: -1.55px; line-height: 1.2; font-weight: 650; margin-bottom: 17px }
+h1 span { font: 400 .68em/1.1 "Microsoft YaHei","PingFang SC",sans-serif; letter-spacing: .04em; color: var(--muted); margin-left: 5px }
+.bio { grid-area: bio }
+.bio p + p { margin-top: 12px }
+strong { font-weight: 600 }
+.portrait { grid-area: photo; align-self: center }
+.zoom { display: block; cursor: zoom-in }
+.zoom img { display: block; width: 100%; height: auto }
+.portrait img { aspect-ratio: 1.04; border-radius: 10px; object-fit: cover; object-position: 81% center }
+.contact { gap: 23px; margin-top: 18px; font-weight: 600 }
+.contact a { gap: 7px }
+.contact svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7 }
+section + section { margin-top: 40px }
+h2 { font-size: 28px; line-height: 1.3; font-weight: 620; letter-spacing: -.7px }
+section > h2, .heading { padding-bottom: 10px; border-bottom: 1px solid var(--line) }
+.heading { align-items: baseline }
+small { color: var(--muted); font-size: 14px }
+ul { list-style: none; padding: 0; margin-top: 15px }
+li { display: grid; grid-template-columns: 106px 1fr; align-items: baseline }
+li + li { margin-top: 6px }
+time, .date { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums }
+article { display: grid; grid-template-columns: 30% 1fr; gap: 32px; padding: 26px 0 28px; line-height: 1.5; font-size: 15.5px }
+article + article { border-top: 1px solid #e6edf1 }
+.figure { align-self: center }
+.venue { color: var(--blue); font-weight: 650; font-size: 14px; margin-bottom: 4px }
+h3 { font-size: 19px; letter-spacing: -.32px; font-weight: 650; line-height: 1.34 }
+.authors { color: var(--muted); margin: 7px 0; font-size: 15px }
+.links, summary { font-weight: 600; margin-top: 9px; font-size: 15px }
+.links a + a::before { display: inline-block; content: "/"; color: #adbac3; font-weight: 400; padding-inline: 11px }
+summary { width: max-content }
+details p { margin-top: 8px }
+#education { margin-top: 15px }
+#education li { grid-template-columns: 155px 1fr; color: var(--muted) }
+#education li + li { margin-top: 17px }
+footer { margin-top: 46px; padding: 21px 0 29px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px }
+dialog { background: transparent; padding: 0; border: none; overflow: visible; max-width: none; max-height: none }
+dialog::backdrop { background: #0c1829dc }
+dialog img { display: block; max-width: 94vw; max-height: 82vh; border-radius: 5px }
+dialog button { position: absolute; right: 0; top: -45px; background: none; border: 0; color: white; font: 34px/42px Arial; cursor: pointer; width: 42px }
+body:has(dialog[open]) { overflow: hidden }
+@media (max-width: 880px) {
+  .wrap { width: 90% }
+  #about { column-gap: 28px; margin-top: 32px }
+  .portrait img { aspect-ratio: .86; object-position: 78% center }
+  article { gap: 22px }
+}
+@media (max-width: 710px) {
+  :root { scroll-padding-top: 72px }
+  .bar { min-height: 56px }
+  nav { gap: 17px; font-size: 14px }
+  .brand { font-size: 0; gap: 0 }
+  .brand img { width: 27px }
+  #about { display: flex; flex-direction: column; margin-top: 25px }
+  h1 { font-size: 36px; margin-bottom: 15px }
+  .portrait { width: 100%; margin-bottom: 19px }
+  .portrait img { aspect-ratio: 1.84; object-position: center 45% }
+  section + section { margin-top: 31px }
+  h2 { font-size: 24px }
+  .heading { flex-wrap: wrap; gap: 4px 10px }
+  small { font-size: 12px }
+  li { grid-template-columns: 85px 1fr; line-height: 1.5 }
+  li + li { margin-top: 11px }
+  time, .date { font-size: 14px }
+  article { grid-template-columns: 1fr; gap: 17px; padding: 23px 0 }
+  .figure { max-width: 400px; justify-self: center }
+  #education li { display: block }
+  .date { display: block; margin-bottom: 2px }
+}
+@media (max-width: 390px) {
+  nav { gap: 12px; font-size: 13px }
+  .brand img { width: 23px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+}
+@media print {
+  header, footer, dialog { display: none }
+  .wrap { width: 100% }
+  article, li { break-inside: avoid }
+}
